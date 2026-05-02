@@ -1,0 +1,65 @@
+{
+  "name": "chromacode",
+  "displayName": "ChromaCode",
+  "description": "A visual theming tool for fully customizing every color in VS Code",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "chromacode.openEditor",
+        "title": "ChromaCode: Open Theme Editor",
+        "icon": "$(paintcan)"
+      },
+      {
+        "command": "chromacode.suspend",
+        "title": "ChromaCode: Suspend Customizations"
+      },
+      {
+        "command": "chromacode.resume",
+        "title": "ChromaCode: Resume Customizations"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "chromacode.openEditor",
+          "group": "navigation",
+          "when": "true"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "chromacode.openEditor",
+          "when": "true"
+        },
+        {
+          "command": "chromacode.suspend",
+          "when": "true"
+        },
+        {
+          "command": "chromacode.resume",
+          "when": "true"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "18.x",
+    "typescript": "^5.1.3"
+  }
+}
